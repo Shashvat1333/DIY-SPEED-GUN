@@ -12,3 +12,14 @@ Next: design the main body of the speed gun, look into the wiring.
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+**Day 2**: August 14, 2026
+
+Time spent: **2 hours**
+
+Worked on finalizing the circuit diagram for the radar speed gun and started on the enclosure design. Ran into a problem with my original amplifier choice, the LM386, turns out it's built as a speaker driver rather than a signal conditioning amp, so it would've pushed out a distorted, overly powerful signal that could overload the ESP32's ADC instead of giving clean readable data. Looked at the MAX9814 mic amp module as a replacement since it has automatic gain control and a clean centered output, but it's built around a microphone input and doesn't have a dedicated general purpose IN pin without desoldering the mic. Ended up settling on an LM358 op-amp breakout wired as a simple non-inverting amplifier running on 3.3V to match the ESP32. Gives me a clearly labeled input for the CDM324's raw Doppler signal and a clean output straight into the ESP32's analog GPIO. With that sorted, finalized the full circuit diagram, mapping out the battery, power switch, ESP32, CDM324, LM358 amp, and OLED display. Then moved on to the enclosure design, working out how the horn antenna, sensor, amp board, and display all fit into a handheld housing.
+Next: continue the enclosure design.
+
+<img width="637" height="582" alt="image" src="https://github.com/user-attachments/assets/6bcdb580-11af-4ce7-871c-a45850928b42" />
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
